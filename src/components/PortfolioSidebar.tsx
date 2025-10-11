@@ -12,7 +12,6 @@ interface PortfolioSidebarProps {
 
 const sections = [
   { id: "hero", label: "Home", icon: Home },
-  { id: "about", label: "About", icon: User },
   { id: "skills", label: "Skills", icon: Award },
   { id: "education", label: "Education", icon: GraduationCap },
   { id: "experience", label: "Experience", icon: Briefcase },
@@ -79,7 +78,7 @@ export const PortfolioSidebar = ({
           {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
         </Button>
 
-        <Button
+        {/* <Button
           variant="ghost"
           size="icon"
           onClick={onFlashlightToggle}
@@ -87,7 +86,7 @@ export const PortfolioSidebar = ({
           className={`hover:bg-sidebar-accent/50 transition-all ${flashlightMode ? "text-blue-accent animate-pulse" : ""}`}
         >
           <Lightbulb className="h-5 w-5" />
-        </Button>
+        </Button> */}
       </div>
     </aside>
   );

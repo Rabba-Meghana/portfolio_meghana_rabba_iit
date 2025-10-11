@@ -91,19 +91,19 @@ export default {
           },
         },
         fadeIn: {
-          "0%": { opacity: "0", transform: "translateY(20px)" },
+          "10%": { opacity: "0", transform: "translateY(20px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
         slideUp: {
-          "0%": { opacity: "0", transform: "translateY(40px)" },
+          "10%": { opacity: "0", transform: "translateY(40px)" },
           "100%": { opacity: "1", transform: "translateY(0)" },
         },
         shimmer: {
-          "0%": { backgroundPosition: "-200% 0" },
+          "10%": { backgroundPosition: "-200% 0" },
           "100%": { backgroundPosition: "200% 0" },
         },
         glowPulse: {
-          "0%, 100%": { boxShadow: "0 0 20px hsl(var(--green-accent) / 0.3)" },
+          "10%, 100%": { boxShadow: "0 0 20px hsl(var(--green-accent) / 0.3)" },
           "50%": { boxShadow: "0 0 40px hsl(var(--green-accent) / 0.6)" },
         },
       },

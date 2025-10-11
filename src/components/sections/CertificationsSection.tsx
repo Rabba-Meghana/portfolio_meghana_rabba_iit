@@ -1,112 +1,139 @@
-import { Award, ExternalLink } from "lucide-react";
-import { Button } from "@/components/ui/button";
-
-const certifications = [
-  {
-    title: "AWS Certified Solutions Architect",
-    issuer: "Amazon Web Services",
-    date: "2023",
-    credentialId: "AWS-123456789",
-    description: "Professional-level certification demonstrating expertise in designing distributed systems on AWS."
-  },
-  {
-    title: "Meta Front-End Developer Professional",
-    issuer: "Meta (Coursera)",
-    date: "2022",
-    credentialId: "META-987654321",
-    description: "Comprehensive program covering React, JavaScript, HTML/CSS, and modern front-end development practices."
-  },
-  {
-    title: "Google Cloud Professional Developer",
-    issuer: "Google Cloud",
-    date: "2023",
-    credentialId: "GCP-456789123",
-    description: "Certification validating skills in building scalable applications using Google Cloud services."
-  },
-  {
-    title: "MongoDB Certified Developer",
-    issuer: "MongoDB University",
-    date: "2022",
-    credentialId: "MONGO-789123456",
-    description: "Expert-level certification in MongoDB database design, optimization, and best practices."
-  }
-];
+import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 
 export const CertificationsSection = () => {
+  const certifications = [
+    "/1.jpg",
+    "/2.jpg",
+    "/3.jpg",
+    "/4.jpg",
+    "/5.jpg",
+    "/6.jpg",
+    "/7.jpg",
+    "/8.jpg",
+    "/9.jpg",
+    "/10.jpg",
+    "/11.jpg"
+  ];
+
+  const simulations = [
+    {
+      title: "Wells Fargo – Software Engineering Virtual Experience",
+      image: "/wellsfargo.jpg",
+      description: [
+        "Developed a backend data model using Java and Spring Boot for transaction management and reconciliation.",
+        "Integrated entity relationships and optimized data pipelines for accuracy and performance.",
+        "Worked with JSON data streams to simulate financial transaction data processing.",
+        "Enhanced debugging and testing workflow to improve runtime efficiency.",
+      ],
+    },
+    {
+      title: "Deloitte – Technology Consulting Job Simulation",
+      image: "/deloitte.jpg",
+      description: [
+        "Analyzed client requirements for digital transformation and automation.",
+        "Developed workflow automations using Python scripts and Power BI dashboards.",
+        "Created visual reports to identify operational bottlenecks.",
+        "Delivered recommendations to improve business analytics and automation efficiency.",
+      ],
+    },
+    {
+      title: "Boston Consulting Group (BCG) – Generative AI Job Simulation",
+      image: "/bcg.jpg",
+      description: [
+        "Designed a prototype for a Generative AI-driven chatbot to automate insights generation for consulting projects.",
+        "Utilized prompt engineering and LLM fine-tuning for custom client query handling.",
+        "Explored NLP pipelines for summarization and semantic similarity matching.",
+        "Delivered data-driven recommendations using simulated client datasets.",
+      ],
+    },
+    {
+      title: "J.P. Morgan Chase – Software Engineering Job Simulation",
+      image: "/jpmorgan.jpg",
+      description: [
+        "Implemented a Spring Boot Kafka consumer to process incentive transactions.",
+        "Exposed REST endpoints for real-time analytics on financial transactions.",
+        "Created lightweight H2 database models for efficient local testing.",
+        "Improved system scalability and response latency under concurrent load.",
+      ],
+    },
+  ];
+
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+
   return (
-    <section id="certifications" className="min-h-screen py-20 px-6">
-      <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-16 fade-in-up">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 metallic-text">
+    <section
+      id="certifications"
+      className="min-h-screen py-20 px-6 bg-gradient-to-b from-[#001F3F] via-[#002B5B] to-[#003366] text-white"
+    >
+      <div className="container mx-auto max-w-7xl space-y-20">
+        {/* ---------- Certifications Section ---------- */}
+        <div>
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 metallic-text">
             Certifications
           </h2>
-          <p className="text-lg text-muted-foreground">
-            Professional credentials and continuous learning
-          </p>
-        </div>
 
-        {/* Horizontal Scrollable Certifications */}
-        <div className="relative">
-          <div className="flex overflow-x-auto gap-6 pb-6 snap-x snap-mandatory scrollbar-thin">
-            {certifications.map((cert, index) => (
-              <div 
+          <div className="overflow-x-auto flex gap-8 pb-6 px-4 no-scrollbar snap-x snap-mandatory scroll-smooth">
+            {certifications.map((src, index) => (
+              <div
                 key={index}
-                className="metallic-card rounded-xl p-6 hover:blue-glow transition-all duration-300 group min-w-[350px] md:min-w-[450px] snap-center hover-lift"
-                style={{ animationDelay: `${index * 0.1}s` }}
+                className="min-w-[280px] max-w-[320px] flex-shrink-0 rounded-2xl overflow-hidden shadow-lg shadow-blue-400/40 border border-blue-400/30 snap-center transform transition-transform hover:scale-105"
               >
-                <div className="flex gap-4">
-                  <div className="flex-shrink-0">
-                    <div className="w-12 h-12 rounded-full bg-blue-accent/20 flex items-center justify-center group-hover:scale-110 group-hover:rotate-12 transition-all duration-300">
-                      <Award className="h-6 w-6 text-blue-accent" />
-                    </div>
-                  </div>
-
-                  <div className="flex-1">
-                    <h3 className="text-xl font-bold mb-1">{cert.title}</h3>
-                    <div className="text-blue-accent font-semibold mb-2">
-                      {cert.issuer} • {cert.date}
-                    </div>
-                    <p className="text-sm text-foreground/70 mb-3">{cert.description}</p>
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs text-muted-foreground">
-                        ID: {cert.credentialId}
-                      </span>
-                      <Button size="sm" variant="ghost" className="text-blue-accent hover:text-blue-light transition-all hover:scale-105">
-                        <ExternalLink className="h-4 w-4 mr-1" />
-                        Verify
-                      </Button>
-                    </div>
-                  </div>
-                </div>
+                <img
+                  src={src}
+                  alt={`Certification ${index + 1}`}
+                  className="object-cover w-full h-56"
+                  loading="lazy"
+                />
               </div>
             ))}
           </div>
-          <p className="text-center text-sm text-muted-foreground mt-4">
-            ← Scroll horizontally to see all certifications →
-          </p>
         </div>
 
-        {/* Job Simulations Section */}
-        <div className="mt-20">
-          <h3 className="text-3xl font-bold mb-8 text-center metallic-text">
-            Job Simulations & Training
-          </h3>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="metallic-card rounded-xl p-6 text-center hover-lift hover-glow bounce-in">
-              <div className="text-4xl font-bold text-blue-accent mb-2">12+</div>
-              <div className="text-lg font-semibold mb-1">Simulations</div>
-              <div className="text-sm text-muted-foreground">Completed job simulations on platforms like Forage</div>
-            </div>
-            <div className="metallic-card rounded-xl p-6 text-center hover-lift hover-glow bounce-in" style={{ animationDelay: "0.1s" }}>
-              <div className="text-4xl font-bold text-blue-accent mb-2">500+</div>
-              <div className="text-lg font-semibold mb-1">Hours</div>
-              <div className="text-sm text-muted-foreground">Dedicated to continuous learning and skill development</div>
-            </div>
-            <div className="metallic-card rounded-xl p-6 text-center hover-lift hover-glow bounce-in" style={{ animationDelay: "0.2s" }}>
-              <div className="text-4xl font-bold text-blue-accent mb-2">Top 5%</div>
-              <div className="text-lg font-semibold mb-1">Ranking</div>
-              <div className="text-sm text-muted-foreground">Among participants in technical assessments</div>
-            </div>
+        {/* ---------- Job Simulations Section ---------- */}
+        <div id="simulations">
+          <h2 className="text-4xl md:text-5xl font-bold text-center mb-12 metallic-text">
+            Job Simulations
+          </h2>
+
+          <div className="grid md:grid-cols-2 gap-10">
+            {simulations.map((sim, index) => (
+              <div
+                key={index}
+                className="metallic-card bg-gradient-to-br from-blue-900/40 to-blue-800/30 backdrop-blur-xl rounded-2xl overflow-hidden border border-blue-300/30 hover:shadow-lg hover:shadow-blue-400/40 transition-all duration-300"
+              >
+                <img
+                  src={sim.image}
+                  alt={sim.title}
+                  className="object-cover w-full h-56"
+                />
+                <div className="p-6 space-y-4">
+                  <h3 className="text-xl font-semibold">{sim.title}</h3>
+
+                  <button
+                    onClick={() =>
+                      setExpandedIndex(expandedIndex === index ? null : index)
+                    }
+                    className="flex items-center gap-2 text-blue-300 hover:text-blue-100 transition-colors"
+                  >
+                    <span>More Info</span>
+                    <ChevronDown
+                      className={`h-5 w-5 transition-transform ${
+                        expandedIndex === index ? "rotate-180" : ""
+                      }`}
+                    />
+                  </button>
+
+                  {expandedIndex === index && (
+                    <ul className="list-disc pl-5 text-blue-100/90 text-sm leading-relaxed space-y-1">
+                      {sim.description.map((point, i) => (
+                        <li key={i}>{point}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </div>

@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Mail, MapPin, Phone, Send } from "lucide-react";
+import { Mail, MapPin, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import emailjs from "@emailjs/browser";
 
 export const ContactSection = () => {
   const { toast } = useToast();
@@ -14,25 +15,45 @@ export const ContactSection = () => {
     message: ""
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // ✅ Handle form submission using EmailJS
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    // Here you would typically send the data to your backend
-    console.log("Form submitted:", formData);
-    
-    toast({
-      title: "Message sent!",
-      description: "Thank you for reaching out. I'll get back to you soon.",
-    });
 
-    // Reset form
-    setFormData({ name: "", email: "", subject: "", message: "" });
+    try {
+      await emailjs.send(
+        "service_xfodefb",        // 🔹 replace with your EmailJS Service ID
+        "template_uggpx7o",       // 🔹 replace with your Template ID
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+        },
+        "LlnUttdteYfisu-pg"     // 🔹 replace with your EmailJS Public Key
+      );
+
+      toast({
+        title: "Message sent!",
+        description: "Thank you for reaching out. I'll get back to you soon.",
+      });
+
+      setFormData({ name: "", email: "", subject: "", message: "" });
+    } catch (error) {
+      console.error("EmailJS Error:", error);
+      toast({
+        title: "Failed to send message!",
+        description: "Please try again later.",
+      });
+    }
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  // ✅ Handle input change
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData(prev => ({
       ...prev,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     }));
   };
 
@@ -41,15 +62,15 @@ export const ContactSection = () => {
       <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-16 fade-in-up">
           <h2 className="text-4xl md:text-5xl font-bold mb-4 metallic-text">
-            Get In Touch
+            Contact Me
           </h2>
           <p className="text-lg text-muted-foreground">
-            Let's discuss your next project or opportunity
+            I'd love to hear from you — let's connect!
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-12">
-          {/* Contact Info */}
+          {/* ---------- Contact Info ---------- */}
           <div className="space-y-8 slide-in-left">
             <div className="metallic-card rounded-xl p-6 hover-lift">
               <div className="flex items-center gap-4">
@@ -58,22 +79,11 @@ export const ContactSection = () => {
                 </div>
                 <div>
                   <div className="font-semibold">Email</div>
-                  <a href="mailto:contact@example.com" className="text-blue-accent hover:text-blue-light transition-colors">
-                    contact@example.com
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div className="metallic-card rounded-xl p-6 hover-lift">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-full bg-blue-accent/20 flex items-center justify-center hover:scale-110 hover:rotate-12 transition-all">
-                  <Phone className="h-6 w-6 text-blue-accent" />
-                </div>
-                <div>
-                  <div className="font-semibold">Phone</div>
-                  <a href="tel:+1234567890" className="text-blue-accent hover:text-blue-light transition-colors">
-                    +1 (234) 567-890
+                  <a
+                    href="mailto:meghrabba@gmail.com"
+                    className="text-blue-accent hover:text-blue-light transition-colors"
+                  >
+                    meghrabba@gmail.com
                   </a>
                 </div>
               </div>
@@ -86,41 +96,23 @@ export const ContactSection = () => {
                 </div>
                 <div>
                   <div className="font-semibold">Location</div>
-                  <div className="text-muted-foreground">
-                    San Francisco, CA
-                  </div>
+                  <div className="text-muted-foreground">Chicago, IL, USA</div>
                 </div>
               </div>
             </div>
-
-            <div className="metallic-card rounded-xl p-6 hover-lift">
-              <h3 className="text-xl font-bold mb-4">Why Work With Me?</h3>
-              <ul className="space-y-2 text-foreground/80">
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-accent">•</span>
-                  <span>Fast response time and clear communication</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-accent">•</span>
-                  <span>High-quality code following best practices</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-accent">•</span>
-                  <span>Attention to detail and user experience</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-accent">•</span>
-                  <span>Flexible and adaptable to project needs</span>
-                </li>
-              </ul>
-            </div>
           </div>
 
-          {/* Contact Form */}
+          {/* ---------- Contact Form ---------- */}
           <div className="slide-in-right">
-            <form onSubmit={handleSubmit} className="metallic-card rounded-xl p-8 space-y-6">
+            <form
+              onSubmit={handleSubmit}
+              className="metallic-card rounded-xl p-8 space-y-6"
+            >
               <div>
-                <label htmlFor="name" className="block text-sm font-semibold mb-2">
+                <label
+                  htmlFor="name"
+                  className="block text-sm font-semibold mb-2"
+                >
                   Your Name *
                 </label>
                 <Input
@@ -135,7 +127,10 @@ export const ContactSection = () => {
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm font-semibold mb-2">
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-semibold mb-2"
+                >
                   Email Address *
                 </label>
                 <Input
@@ -151,7 +146,10 @@ export const ContactSection = () => {
               </div>
 
               <div>
-                <label htmlFor="subject" className="block text-sm font-semibold mb-2">
+                <label
+                  htmlFor="subject"
+                  className="block text-sm font-semibold mb-2"
+                >
                   Subject *
                 </label>
                 <Input
@@ -166,7 +164,10 @@ export const ContactSection = () => {
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm font-semibold mb-2">
+                <label
+                  htmlFor="message"
+                  className="block text-sm font-semibold mb-2"
+                >
                   Message *
                 </label>
                 <Textarea
@@ -181,8 +182,8 @@ export const ContactSection = () => {
                 />
               </div>
 
-              <Button 
-                type="submit" 
+              <Button
+                type="submit"
                 className="w-full metallic-gradient border border-blue-accent hover:scale-105 hover:shadow-lg hover:shadow-blue-accent/50 transition-all duration-300"
                 size="lg"
               >

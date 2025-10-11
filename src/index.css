@@ -7,63 +7,65 @@ All colors MUST be HSL.
 */
 
 @layer base {
-  :root {
-    /* Blue Silver Light Mode - Based on Color Palette */
-    --background: 210 20% 98%;
-    --foreground: 208 71% 12%;
+:root {
+  /* 🌌 Polished Blue–Teal Light Theme */
 
-    --card: 210 30% 96%;
-    --card-foreground: 208 71% 12%;
+  --background: 213 54% 17%;          /* #0A1931 - rich deep navy base */
+  --foreground: 205 100% 97%;         /* #F6FAFD - soft frosty white text */
 
-    --popover: 210 20% 98%;
-    --popover-foreground: 208 71% 12%;
+  --card: 209 46% 24%;                /* #1A3D63 - elevated panel color */
+  --card-foreground: 205 100% 97%;
 
-    /* Primary: Medium Blue #4A7FA7 */
-    --primary: 204 38% 47%;
-    --primary-foreground: 210 20% 98%;
+  --popover: 209 46% 24%;
+  --popover-foreground: 205 100% 97%;
 
-    /* Secondary: Light Silver Blue #B3CFE5 */
-    --secondary: 206 45% 80%;
-    --secondary-foreground: 208 71% 12%;
+  /* Primary – soft metallic teal-blue */
+  --primary: 203 39% 47%;             /* #4A7FA7 */
+  --primary-foreground: 205 100% 97%;
 
-    --muted: 206 30% 88%;
-    --muted-foreground: 204 20% 45%;
+  /* Secondary – pastel icy blue */
+  --secondary: 203 48% 81%;           /* #B3CFE5 */
+  --secondary-foreground: 213 54% 17%;
 
-    /* Accent: Medium Blue */
-    --accent: 204 38% 47%;
-    --accent-foreground: 210 20% 98%;
+  --muted: 209 46% 35%;
+  --muted-foreground: 205 70% 88%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 20% 98%;
+  /* Accent – luminous teal shimmer */
+  --accent: 196 59% 58%;              /* balanced between #4A7FA7 and aqua */
+  --accent-foreground: 0 0% 100%;
 
-    --border: 206 30% 85%;
-    --input: 206 30% 90%;
-    --ring: 204 38% 47%;
+  --destructive: 355 70% 55%;
+  --destructive-foreground: 205 100% 97%;
 
-    --radius: 0.75rem;
+  --border: 209 35% 40%;
+  --input: 209 35% 40%;
+  --ring: 203 39% 47%;
 
-    /* Metallic blue gradients */
-    --metallic-base: 206 45% 80%;
-    --metallic-shine: 210 20% 98%;
-    --metallic-shadow: 204 38% 47%;
-    
-    /* Blue accent colors from palette */
-    --blue-darkest: 208 71% 12%; /* #0A1931 */
-    --blue-dark: 206 55% 26%; /* #1A3D63 */
-    --blue-accent: 204 38% 47%; /* #4A7FA7 */
-    --blue-light: 206 45% 80%; /* #B3CFE5 */
-    --blue-lightest: 210 50% 97%; /* #F6FAFD */
+  --radius: 0.75rem;
 
-    /* Sidebar */
-    --sidebar-background: 210 20% 96%;
-    --sidebar-foreground: 208 71% 12%;
-    --sidebar-primary: 204 38% 47%;
-    --sidebar-primary-foreground: 210 20% 98%;
-    --sidebar-accent: 206 45% 85%;
-    --sidebar-accent-foreground: 208 71% 12%;
-    --sidebar-border: 206 30% 88%;
-    --sidebar-ring: 204 38% 47%;
-  }
+  /* Metallic tones for gradients & shimmer text */
+  --metallic-base: 210 47% 40%;       /* subtle steel midtone */
+  --metallic-shine: 205 48% 85%;      /* highlight sheen */
+  --metallic-shadow: 213 54% 17%;     /* deep navy for depth */
+
+  /* Blue hierarchy */
+  --blue-darkest: 213 54% 17%; /* #0A1931 */
+  --blue-dark: 209 46% 24%;    /* #1A3D63 */
+  --blue-accent: 203 39% 47%;  /* #4A7FA7 */
+  --blue-light: 203 48% 81%;   /* #B3CFE5 */
+  --blue-lightest: 205 100% 97%; /* #F6FAFD */
+
+  /* Sidebar (blended metallic blue look) */
+  --sidebar-background: 210 47% 22%;  /* mix of navy & teal */
+  --sidebar-foreground: 205 100% 97%;
+  --sidebar-primary: 203 39% 47%;
+  --sidebar-primary-foreground: 205 100% 97%;
+  --sidebar-accent: 203 48% 81%;
+  --sidebar-accent-foreground: 213 54% 17%;
+  --sidebar-border: 209 35% 38%;
+  --sidebar-ring: 203 39% 47%;
+}
+
 
   .dark {
     /* Blue Black Dark Mode */

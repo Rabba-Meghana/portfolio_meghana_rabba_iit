@@ -28,15 +28,12 @@ const Index = () => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
+          if (entry.isIntersecting) setActiveSection(entry.target.id);
         });
       },
       { threshold: 0.5 }
     );
 
-    // Observe all sections
     const sections = document.querySelectorAll("section[id]");
     sections.forEach((section) => observer.observe(section));
 
@@ -49,8 +46,8 @@ const Index = () => {
     if (flashlightMode) {
       const handleMouseMove = (e: MouseEvent) => {
         setMousePosition({ x: e.clientX, y: e.clientY });
-        document.documentElement.style.setProperty('--mouse-x', `${e.clientX}px`);
-        document.documentElement.style.setProperty('--mouse-y', `${e.clientY}px`);
+        document.documentElement.style.setProperty("--mouse-x", `${e.clientX}px`);
+        document.documentElement.style.setProperty("--mouse-y", `${e.clientY}px`);
       };
 
       window.addEventListener("mousemove", handleMouseMove);
@@ -60,9 +57,7 @@ const Index = () => {
 
   const handleNavigate = (sectionId: string) => {
     const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
+    if (element) element.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
@@ -75,7 +70,7 @@ const Index = () => {
           onFlashlightToggle={() => setFlashlightMode(!flashlightMode)}
         />
 
-        {/* Flashlight Mode Message */}
+        {/* Flashlight Mode Overlay */}
         {flashlightMode && (
           <div className="flashlight-message">
             <div className="text-center">
@@ -99,29 +94,20 @@ const Index = () => {
           <ContactSection />
         </main>
 
-        {/* Footer with Secret View Counter */}
-        <footer className="ml-20 border-t border-border bg-card py-8 px-6">
-          <div className="container mx-auto max-w-6xl text-center">
-            <p className="text-muted-foreground">
-              © 2024 John Developer. Built with React, TypeScript & Tailwind CSS.
+        {/* Secret View Counter (Footer Removed) */}
+        <div
+          className="fixed bottom-4 left-1/2 -translate-x-1/2 text-center cursor-pointer select-none"
+          onDoubleClick={() => setShowViewCount(!showViewCount)}
+          title="Double-click to reveal view count"
+        >
+          {showViewCount ? (
+            <p className="text-xs text-muted-foreground">
+              🔒 Views: {localStorage.getItem("portfolioViews") || "0"}
             </p>
-            <div 
-              className="mt-2 inline-block cursor-pointer"
-              onDoubleClick={() => setShowViewCount(!showViewCount)}
-              title="Double-click to reveal view count"
-            >
-              {showViewCount ? (
-                <p className="text-sm text-muted-foreground">
-                  🔒 Views: {localStorage.getItem("portfolioViews") || "0"}
-                </p>
-              ) : (
-                <p className="text-xs text-muted-foreground/30">
-                  · · ·
-                </p>
-              )}
-            </div>
-          </div>
-        </footer>
+          ) : (
+            <p className="text-xs text-muted-foreground/20">· · ·</p>
+          )}
+        </div>
       </div>
     </ThemeProvider>
   );
