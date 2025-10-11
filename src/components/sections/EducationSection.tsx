@@ -34,19 +34,19 @@ export const EducationSection = () => {
           {education.map((edu, index) => (
             <div 
               key={index}
-              className="metallic-card rounded-xl p-8 hover:green-glow transition-all duration-300 slide-in-left"
+              className="metallic-card rounded-xl p-8 hover-glow hover-lift flip-in"
               style={{ animationDelay: `${index * 0.2}s` }}
             >
               <div className="flex flex-col md:flex-row gap-6">
                 <div className="flex-shrink-0">
-                  <div className="w-16 h-16 rounded-full bg-green-accent/20 flex items-center justify-center">
-                    <GraduationCap className="h-8 w-8 text-green-accent" />
+                  <div className="w-16 h-16 rounded-full bg-blue-accent/20 flex items-center justify-center hover:rotate-12 hover:scale-110 transition-all duration-300">
+                    <GraduationCap className="h-8 w-8 text-blue-accent" />
                   </div>
                 </div>
 
                 <div className="flex-1">
                   <h3 className="text-2xl font-bold mb-2">{edu.degree}</h3>
-                  <div className="flex items-center gap-2 text-green-accent mb-3">
+                  <div className="flex items-center gap-2 text-blue-accent mb-3">
                     <span className="font-semibold">{edu.institution}</span>
                     <span>•</span>
                     <div className="flex items-center gap-1">
@@ -59,7 +59,7 @@ export const EducationSection = () => {
                     {edu.achievements.map((achievement, i) => (
                       <span 
                         key={i}
-                        className="px-3 py-1 bg-green-accent/20 border border-green-accent rounded-full text-sm"
+                        className="px-3 py-1 bg-blue-accent/20 border border-blue-accent rounded-full text-sm hover:scale-105 transition-transform"
                       >
                         {achievement}
                       </span>

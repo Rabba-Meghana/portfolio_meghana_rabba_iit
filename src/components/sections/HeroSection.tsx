@@ -6,18 +6,18 @@ export const HeroSection = () => {
     <section id="hero" className="min-h-screen flex items-center justify-center py-20 px-6">
       <div className="container mx-auto grid md:grid-cols-2 gap-12 items-center max-w-6xl">
         {/* Photo Section */}
-        <div className="flex justify-center md:justify-end slide-in-left">
+        <div className="flex justify-center md:justify-end zoom-in">
           <div className="relative">
-            <div className="w-72 h-72 md:w-96 md:h-96 rounded-2xl metallic-gradient p-1 green-glow">
+            <div className="w-72 h-72 md:w-96 md:h-96 rounded-2xl metallic-gradient p-1 blue-glow">
               <div className="w-full h-full rounded-2xl bg-muted flex items-center justify-center overflow-hidden">
                 <img 
                   src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop" 
                   alt="Professional headshot"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
                 />
               </div>
             </div>
-            <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-green-accent/20 rounded-full blur-3xl -z-10" />
+            <div className="absolute -bottom-4 -right-4 w-32 h-32 bg-blue-accent/20 rounded-full blur-3xl -z-10 animate-pulse" />
           </div>
         </div>
 
@@ -41,7 +41,7 @@ export const HeroSection = () => {
 
           <div className="flex flex-wrap gap-4 pt-4">
             <Button 
-              className="metallic-gradient border border-green-accent hover:scale-105 transition-transform"
+              className="metallic-gradient border border-blue-accent hover:scale-105 hover:shadow-lg hover:shadow-blue-accent/50 transition-all duration-300"
               size="lg"
             >
               <Linkedin className="mr-2 h-5 w-5" />
@@ -50,7 +50,7 @@ export const HeroSection = () => {
             <Button 
               variant="outline" 
               size="lg"
-              className="border-green-accent hover:bg-green-accent/10 hover:scale-105 transition-transform"
+              className="border-blue-accent hover:bg-blue-accent/10 hover:scale-105 hover:shadow-lg hover:shadow-blue-accent/30 transition-all duration-300"
             >
               <FileDown className="mr-2 h-5 w-5" />
               Download Resume
@@ -58,16 +58,16 @@ export const HeroSection = () => {
           </div>
 
           <div className="grid grid-cols-3 gap-4 pt-6">
-            <div className="metallic-card rounded-lg p-4 text-center">
-              <div className="text-3xl font-bold text-green-accent">5+</div>
+            <div className="metallic-card rounded-lg p-4 text-center hover-lift bounce-in" style={{ animationDelay: "0.2s" }}>
+              <div className="text-3xl font-bold text-blue-accent">5+</div>
               <div className="text-sm text-muted-foreground">Years Exp.</div>
             </div>
-            <div className="metallic-card rounded-lg p-4 text-center">
-              <div className="text-3xl font-bold text-green-accent">50+</div>
+            <div className="metallic-card rounded-lg p-4 text-center hover-lift bounce-in" style={{ animationDelay: "0.3s" }}>
+              <div className="text-3xl font-bold text-blue-accent">50+</div>
               <div className="text-sm text-muted-foreground">Projects</div>
             </div>
-            <div className="metallic-card rounded-lg p-4 text-center">
-              <div className="text-3xl font-bold text-green-accent">20+</div>
+            <div className="metallic-card rounded-lg p-4 text-center hover-lift bounce-in" style={{ animationDelay: "0.4s" }}>
+              <div className="text-3xl font-bold text-blue-accent">20+</div>
               <div className="text-sm text-muted-foreground">Clients</div>
             </div>
           </div>

@@ -39,23 +39,23 @@ export const ExperienceSection = () => {
 
         <div className="relative">
           {/* Timeline line */}
-          <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-green-accent/30 hidden md:block" />
+          <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-blue-accent/30 hidden md:block" />
 
           <div className="space-y-12">
             {experiences.map((exp, index) => (
               <div 
                 key={index}
-                className="relative slide-in-right"
+                className="relative zoom-in"
                 style={{ animationDelay: `${index * 0.2}s` }}
               >
                 {/* Timeline dot */}
-                <div className="absolute left-6 w-5 h-5 bg-green-accent rounded-full border-4 border-background hidden md:block" />
+                <div className="absolute left-6 w-5 h-5 bg-blue-accent rounded-full border-4 border-background hidden md:block animate-pulse" />
 
-                <div className="md:ml-20 metallic-card rounded-xl p-8 hover:green-glow transition-all duration-300">
+                <div className="md:ml-20 metallic-card rounded-xl p-8 hover-glow hover-lift transition-all duration-300">
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between mb-4">
                     <div>
                       <h3 className="text-2xl font-bold mb-1">{exp.title}</h3>
-                      <div className="flex items-center gap-2 text-green-accent">
+                      <div className="flex items-center gap-2 text-blue-accent">
                         <Briefcase className="h-4 w-4" />
                         <span className="font-semibold">{exp.company}</span>
                       </div>
@@ -72,7 +72,7 @@ export const ExperienceSection = () => {
                     {exp.technologies.map((tech, i) => (
                       <span 
                         key={i}
-                        className="px-3 py-1 bg-green-accent/20 border border-green-accent rounded-full text-sm font-medium"
+                        className="px-3 py-1 bg-blue-accent/20 border border-blue-accent rounded-full text-sm font-medium hover:scale-105 transition-transform"
                       >
                         {tech}
                       </span>

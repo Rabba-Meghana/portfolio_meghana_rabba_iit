@@ -58,7 +58,7 @@ export const PortfolioSidebar = ({
             >
               <Icon className="h-5 w-5" />
               {isActive && (
-                <div className="absolute left-0 w-1 h-8 bg-green-accent rounded-r-full" />
+                <div className="absolute left-0 w-1 h-8 bg-blue-accent rounded-r-full animate-pulse" />
               )}
               <span className="absolute left-20 px-3 py-1 bg-sidebar-accent text-sidebar-accent-foreground text-sm rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
                 {section.label}
@@ -83,8 +83,8 @@ export const PortfolioSidebar = ({
           variant="ghost"
           size="icon"
           onClick={onFlashlightToggle}
-          title={flashlightMode ? "Turn off flashlight" : "Turn on flashlight"}
-          className={`hover:bg-sidebar-accent/50 ${flashlightMode ? "text-green-accent" : ""}`}
+          title={flashlightMode ? "Turn light on" : "Turn light off"}
+          className={`hover:bg-sidebar-accent/50 transition-all ${flashlightMode ? "text-blue-accent animate-pulse" : ""}`}
         >
           <Lightbulb className="h-5 w-5" />
         </Button>

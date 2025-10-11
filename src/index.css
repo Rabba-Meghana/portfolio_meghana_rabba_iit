@@ -8,106 +8,116 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Metallic Light Mode */
+    /* Blue Silver Light Mode - Based on Color Palette */
     --background: 210 20% 98%;
-    --foreground: 150 40% 15%;
+    --foreground: 208 71% 12%;
 
-    --card: 0 0% 95%;
-    --card-foreground: 150 40% 15%;
+    --card: 210 30% 96%;
+    --card-foreground: 208 71% 12%;
 
-    --popover: 0 0% 98%;
-    --popover-foreground: 150 40% 15%;
+    --popover: 210 20% 98%;
+    --popover-foreground: 208 71% 12%;
 
-    /* Metallic chrome with dark green */
-    --primary: 150 50% 25%;
-    --primary-foreground: 0 0% 98%;
+    /* Primary: Medium Blue #4A7FA7 */
+    --primary: 204 38% 47%;
+    --primary-foreground: 210 20% 98%;
 
-    --secondary: 210 15% 85%;
-    --secondary-foreground: 150 40% 15%;
+    /* Secondary: Light Silver Blue #B3CFE5 */
+    --secondary: 206 45% 80%;
+    --secondary-foreground: 208 71% 12%;
 
-    --muted: 210 15% 90%;
-    --muted-foreground: 150 20% 40%;
+    --muted: 206 30% 88%;
+    --muted-foreground: 204 20% 45%;
 
-    --accent: 150 60% 30%;
-    --accent-foreground: 0 0% 98%;
+    /* Accent: Medium Blue */
+    --accent: 204 38% 47%;
+    --accent-foreground: 210 20% 98%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive-foreground: 210 20% 98%;
 
-    --border: 210 20% 80%;
-    --input: 210 20% 85%;
-    --ring: 150 50% 35%;
+    --border: 206 30% 85%;
+    --input: 206 30% 90%;
+    --ring: 204 38% 47%;
 
     --radius: 0.75rem;
 
-    /* Metallic gradients */
-    --metallic-base: 210 15% 75%;
-    --metallic-shine: 0 0% 95%;
-    --metallic-shadow: 210 20% 45%;
+    /* Metallic blue gradients */
+    --metallic-base: 206 45% 80%;
+    --metallic-shine: 210 20% 98%;
+    --metallic-shadow: 204 38% 47%;
     
-    --green-dark: 150 50% 20%;
-    --green-accent: 150 60% 30%;
-    --green-light: 150 40% 45%;
+    /* Blue accent colors from palette */
+    --blue-darkest: 208 71% 12%; /* #0A1931 */
+    --blue-dark: 206 55% 26%; /* #1A3D63 */
+    --blue-accent: 204 38% 47%; /* #4A7FA7 */
+    --blue-light: 206 45% 80%; /* #B3CFE5 */
+    --blue-lightest: 210 50% 97%; /* #F6FAFD */
 
     /* Sidebar */
-    --sidebar-background: 210 20% 92%;
-    --sidebar-foreground: 150 40% 15%;
-    --sidebar-primary: 150 50% 25%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 150 20% 85%;
-    --sidebar-accent-foreground: 150 50% 25%;
-    --sidebar-border: 210 20% 80%;
-    --sidebar-ring: 150 50% 35%;
+    --sidebar-background: 210 20% 96%;
+    --sidebar-foreground: 208 71% 12%;
+    --sidebar-primary: 204 38% 47%;
+    --sidebar-primary-foreground: 210 20% 98%;
+    --sidebar-accent: 206 45% 85%;
+    --sidebar-accent-foreground: 208 71% 12%;
+    --sidebar-border: 206 30% 88%;
+    --sidebar-ring: 204 38% 47%;
   }
 
   .dark {
-    /* Metallic Dark Mode */
-    --background: 210 25% 8%;
-    --foreground: 150 30% 85%;
+    /* Blue Black Dark Mode */
+    --background: 208 71% 6%;
+    --foreground: 206 45% 85%;
 
-    --card: 210 20% 12%;
-    --card-foreground: 150 30% 85%;
+    --card: 208 60% 10%;
+    --card-foreground: 206 45% 85%;
 
-    --popover: 210 25% 10%;
-    --popover-foreground: 150 30% 85%;
+    --popover: 208 71% 8%;
+    --popover-foreground: 206 45% 85%;
 
-    --primary: 150 50% 35%;
-    --primary-foreground: 210 25% 8%;
+    /* Primary: Blue Accent */
+    --primary: 204 38% 47%;
+    --primary-foreground: 208 71% 6%;
 
-    --secondary: 210 20% 18%;
-    --secondary-foreground: 150 30% 85%;
+    /* Secondary: Darker Blue */
+    --secondary: 206 55% 20%;
+    --secondary-foreground: 206 45% 85%;
 
-    --muted: 210 20% 15%;
-    --muted-foreground: 150 20% 60%;
+    --muted: 208 50% 15%;
+    --muted-foreground: 206 30% 65%;
 
-    --accent: 150 55% 35%;
-    --accent-foreground: 210 25% 8%;
+    --accent: 204 38% 47%;
+    --accent-foreground: 208 71% 6%;
 
     --destructive: 0 62.8% 50.6%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive-foreground: 210 20% 98%;
 
-    --border: 210 20% 22%;
-    --input: 210 20% 18%;
-    --ring: 150 50% 45%;
+    --border: 208 50% 18%;
+    --input: 208 50% 15%;
+    --ring: 204 38% 55%;
 
-    /* Metallic dark gradients */
-    --metallic-base: 210 15% 25%;
-    --metallic-shine: 0 0% 60%;
-    --metallic-shadow: 210 25% 10%;
+    /* Metallic dark blue gradients */
+    --metallic-base: 206 55% 26%;
+    --metallic-shine: 204 38% 60%;
+    --metallic-shadow: 208 71% 8%;
     
-    --green-dark: 150 50% 20%;
-    --green-accent: 150 55% 35%;
-    --green-light: 150 40% 50%;
+    /* Blue accent colors from palette - adjusted for dark */
+    --blue-darkest: 208 71% 4%;
+    --blue-dark: 206 55% 26%;
+    --blue-accent: 204 38% 55%;
+    --blue-light: 206 45% 70%;
+    --blue-lightest: 210 50% 90%;
 
     /* Sidebar dark */
-    --sidebar-background: 210 25% 10%;
-    --sidebar-foreground: 150 30% 85%;
-    --sidebar-primary: 150 50% 35%;
-    --sidebar-primary-foreground: 210 25% 8%;
-    --sidebar-accent: 210 20% 18%;
-    --sidebar-accent-foreground: 150 30% 85%;
-    --sidebar-border: 210 20% 22%;
-    --sidebar-ring: 150 50% 45%;
+    --sidebar-background: 208 71% 8%;
+    --sidebar-foreground: 206 45% 85%;
+    --sidebar-primary: 204 38% 47%;
+    --sidebar-primary-foreground: 208 71% 6%;
+    --sidebar-accent: 208 50% 15%;
+    --sidebar-accent-foreground: 206 45% 85%;
+    --sidebar-border: 208 50% 18%;
+    --sidebar-ring: 204 38% 55%;
   }
 }
 
@@ -132,16 +142,26 @@ All colors MUST be HSL.
   .metallic-text {
     background: linear-gradient(135deg,
       hsl(var(--metallic-shine)),
-      hsl(var(--green-accent)),
+      hsl(var(--blue-accent)),
       hsl(var(--metallic-base)));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    animation: shimmer 3s ease-in-out infinite;
   }
 
-  .green-glow {
-    box-shadow: 0 0 20px hsl(var(--green-accent) / 0.3),
-                0 0 40px hsl(var(--green-accent) / 0.2);
+  @keyframes shimmer {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  .blue-glow {
+    box-shadow: 0 0 20px hsl(var(--blue-accent) / 0.3),
+                0 0 40px hsl(var(--blue-accent) / 0.2);
   }
 
   .metallic-card {
@@ -153,7 +173,7 @@ All colors MUST be HSL.
                 inset 0 1px 0 hsl(var(--metallic-shine) / 0.1);
   }
 
-  /* Scroll animations */
+  /* Scroll animations - Enhanced with multiple effects */
   .fade-in-up {
     animation: fadeInUp 0.8s ease-out forwards;
     opacity: 0;
@@ -162,7 +182,7 @@ All colors MUST be HSL.
   @keyframes fadeInUp {
     from {
       opacity: 0;
-      transform: translateY(30px);
+      transform: translateY(60px);
     }
     to {
       opacity: 1;
@@ -178,7 +198,7 @@ All colors MUST be HSL.
   @keyframes slideInLeft {
     from {
       opacity: 0;
-      transform: translateX(-50px);
+      transform: translateX(-100px);
     }
     to {
       opacity: 1;
@@ -194,7 +214,7 @@ All colors MUST be HSL.
   @keyframes slideInRight {
     from {
       opacity: 0;
-      transform: translateX(50px);
+      transform: translateX(100px);
     }
     to {
       opacity: 1;
@@ -202,7 +222,94 @@ All colors MUST be HSL.
     }
   }
 
-  /* Flashlight effect */
+  .zoom-in {
+    animation: zoomIn 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes zoomIn {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .rotate-in {
+    animation: rotateIn 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes rotateIn {
+    from {
+      opacity: 0;
+      transform: rotate(-10deg) scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(0) scale(1);
+    }
+  }
+
+  .slide-up-fade {
+    animation: slideUpFade 0.7s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes slideUpFade {
+    from {
+      opacity: 0;
+      transform: translateY(40px) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .bounce-in {
+    animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards;
+    opacity: 0;
+  }
+
+  @keyframes bounceIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.3);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.05);
+    }
+    70% {
+      transform: scale(0.9);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .flip-in {
+    animation: flipIn 0.8s ease-out forwards;
+    opacity: 0;
+  }
+
+  @keyframes flipIn {
+    from {
+      opacity: 0;
+      transform: perspective(400px) rotateY(-90deg);
+    }
+    to {
+      opacity: 1;
+      transform: perspective(400px) rotateY(0);
+    }
+  }
+
+  /* Enhanced Flashlight effect */
   .flashlight-mode {
     position: relative;
   }
@@ -214,12 +321,33 @@ All colors MUST be HSL.
     left: 0;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle 200px at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+    background: radial-gradient(circle 250px at var(--mouse-x, 50%) var(--mouse-y, 50%), 
       transparent 0%, 
-      rgba(0, 0, 0, 0.95) 100%);
+      rgba(10, 25, 49, 0.98) 100%);
     pointer-events: none;
-    z-index: 9999;
+    z-index: 9998;
     transition: opacity 0.3s ease;
+  }
+
+  .flashlight-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 9999;
+    pointer-events: none;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 0.6;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1.05);
+    }
   }
 
   /* Smooth scrolling */
@@ -238,12 +366,30 @@ All colors MUST be HSL.
 
   ::-webkit-scrollbar-thumb {
     background: linear-gradient(180deg,
-      hsl(var(--green-accent)),
-      hsl(var(--green-dark)));
+      hsl(var(--blue-accent)),
+      hsl(var(--blue-dark)));
     border-radius: 5px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--green-light));
+    background: hsl(var(--blue-light));
+  }
+
+  /* Hover effects */
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px hsl(var(--blue-accent) / 0.3);
+  }
+
+  .hover-glow {
+    transition: box-shadow 0.3s ease;
+  }
+
+  .hover-glow:hover {
+    box-shadow: 0 0 30px hsl(var(--blue-accent) / 0.5);
   }
 }

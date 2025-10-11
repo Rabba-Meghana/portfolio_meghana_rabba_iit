@@ -53,22 +53,22 @@ export const ProjectsSection = () => {
           {projects.map((project, index) => (
             <div 
               key={index}
-              className="metallic-card rounded-xl overflow-hidden hover:green-glow transition-all duration-300 group"
+              className="metallic-card rounded-xl overflow-hidden hover-glow hover-lift group slide-up-fade"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className="relative overflow-hidden">
                 <img 
                   src={project.image} 
                   alt={project.title}
-                  className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-110"
+                  className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110 group-hover:rotate-2"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-background/90 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                   <div className="flex gap-3">
-                    <Button size="sm" className="bg-green-accent hover:bg-green-light">
+                    <Button size="sm" className="bg-blue-accent hover:bg-blue-light hover:scale-110 transition-all">
                       <ExternalLink className="h-4 w-4 mr-2" />
                       Live Demo
                     </Button>
-                    <Button size="sm" variant="outline" className="border-green-accent">
+                    <Button size="sm" variant="outline" className="border-blue-accent hover:scale-110 transition-all">
                       <Github className="h-4 w-4 mr-2" />
                       Code
                     </Button>
@@ -83,7 +83,7 @@ export const ProjectsSection = () => {
                   {project.technologies.map((tech, i) => (
                     <span 
                       key={i}
-                      className="px-3 py-1 bg-green-accent/20 border border-green-accent rounded-full text-xs font-medium"
+                      className="px-3 py-1 bg-blue-accent/20 border border-blue-accent rounded-full text-xs font-medium hover:scale-105 transition-transform"
                     >
                       {tech}
                     </span>

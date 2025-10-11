@@ -28,15 +28,15 @@ export const SkillsSection = () => {
           {skills.map((skill, index) => (
             <div 
               key={skill.name} 
-              className="metallic-card rounded-xl p-6 hover:scale-105 transition-transform duration-300"
+              className="metallic-card rounded-xl p-6 hover-lift hover-glow slide-up-fade"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               <div className="flex justify-between items-center mb-3">
                 <div>
                   <h3 className="text-lg font-semibold">{skill.name}</h3>
-                  <span className="text-sm text-green-accent">{skill.category}</span>
+                  <span className="text-sm text-blue-accent">{skill.category}</span>
                 </div>
-                <span className="text-2xl font-bold text-green-accent">{skill.level}%</span>
+                <span className="text-2xl font-bold text-blue-accent">{skill.level}%</span>
               </div>
               <Progress 
                 value={skill.level} 
@@ -48,18 +48,18 @@ export const SkillsSection = () => {
 
         {/* Skill Categories Chart */}
         <div className="mt-16 grid md:grid-cols-3 gap-6">
-          <div className="metallic-card rounded-xl p-8 text-center hover:green-glow transition-all duration-300">
-            <div className="text-5xl font-bold text-green-accent mb-2">92%</div>
+          <div className="metallic-card rounded-xl p-8 text-center hover-glow rotate-in">
+            <div className="text-5xl font-bold text-blue-accent mb-2">92%</div>
             <div className="text-lg font-semibold mb-1">Frontend</div>
             <div className="text-sm text-muted-foreground">Average Proficiency</div>
           </div>
-          <div className="metallic-card rounded-xl p-8 text-center hover:green-glow transition-all duration-300">
-            <div className="text-5xl font-bold text-green-accent mb-2">87%</div>
+          <div className="metallic-card rounded-xl p-8 text-center hover-glow rotate-in" style={{ animationDelay: "0.1s" }}>
+            <div className="text-5xl font-bold text-blue-accent mb-2">87%</div>
             <div className="text-lg font-semibold mb-1">Backend</div>
             <div className="text-sm text-muted-foreground">Average Proficiency</div>
           </div>
-          <div className="metallic-card rounded-xl p-8 text-center hover:green-glow transition-all duration-300">
-            <div className="text-5xl font-bold text-green-accent mb-2">82%</div>
+          <div className="metallic-card rounded-xl p-8 text-center hover-glow rotate-in" style={{ animationDelay: "0.2s" }}>
+            <div className="text-5xl font-bold text-blue-accent mb-2">82%</div>
             <div className="text-lg font-semibold mb-1">DevOps</div>
             <div className="text-sm text-muted-foreground">Average Proficiency</div>
           </div>

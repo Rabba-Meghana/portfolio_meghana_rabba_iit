@@ -13,6 +13,7 @@ const Index = () => {
   const [activeSection, setActiveSection] = useState("hero");
   const [flashlightMode, setFlashlightMode] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [showViewCount, setShowViewCount] = useState(false);
 
   useEffect(() => {
     // Track page views
@@ -74,6 +75,20 @@ const Index = () => {
           onFlashlightToggle={() => setFlashlightMode(!flashlightMode)}
         />
 
+        {/* Flashlight Mode Message */}
+        {flashlightMode && (
+          <div className="flashlight-message">
+            <div className="text-center">
+              <div className="text-4xl md:text-6xl font-bold text-blue-light mb-4">
+                💡
+              </div>
+              <p className="text-xl md:text-2xl font-bold text-blue-light">
+                Turn the light on to see everything
+              </p>
+            </div>
+          </div>
+        )}
+
         <main className="ml-20">
           <HeroSection />
           <SkillsSection />
@@ -84,15 +99,27 @@ const Index = () => {
           <ContactSection />
         </main>
 
-        {/* Footer */}
+        {/* Footer with Secret View Counter */}
         <footer className="ml-20 border-t border-border bg-card py-8 px-6">
           <div className="container mx-auto max-w-6xl text-center">
             <p className="text-muted-foreground">
               © 2024 John Developer. Built with React, TypeScript & Tailwind CSS.
             </p>
-            <p className="text-sm text-muted-foreground mt-2">
-              Views: {localStorage.getItem("portfolioViews") || "0"}
-            </p>
+            <div 
+              className="mt-2 inline-block cursor-pointer"
+              onDoubleClick={() => setShowViewCount(!showViewCount)}
+              title="Double-click to reveal view count"
+            >
+              {showViewCount ? (
+                <p className="text-sm text-muted-foreground">
+                  🔒 Views: {localStorage.getItem("portfolioViews") || "0"}
+                </p>
+              ) : (
+                <p className="text-xs text-muted-foreground/30">
+                  · · ·
+                </p>
+              )}
+            </div>
           </div>
         </footer>
       </div>
